@@ -1,0 +1,54 @@
+/* HiCAIN LMS – global styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  /* dark class is set directly on <html> in index.html */
+  body { @apply bg-brand-bg text-white font-sans antialiased; }
+  h1,h2,h3,h4,h5 { @apply font-bold leading-tight; }
+  a { @apply text-brand-blue hover:underline; }
+  code { @apply font-mono text-sm; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm text-black
+           bg-gradient-to-r from-brand-blue to-brand-green
+           hover:opacity-90 transition-opacity no-underline cursor-pointer;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm
+           border border-brand-border2 text-white hover:border-brand-blue hover:text-brand-blue
+           transition-colors no-underline cursor-pointer;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm
+           text-brand-muted hover:text-white transition-colors no-underline cursor-pointer;
+  }
+  .card {
+    @apply bg-brand-surface border border-brand-border rounded-xl p-5
+           hover:border-brand-blue transition-colors;
+  }
+  .input {
+    @apply w-full bg-brand-surface2 border border-brand-border2 rounded-lg px-4 py-2.5
+           text-white text-sm placeholder-brand-muted focus:outline-none focus:border-brand-blue
+           focus:ring-1 focus:ring-brand-blue transition-colors;
+  }
+  .label {
+    @apply block text-sm font-medium text-brand-muted mb-1.5;
+  }
+  .badge {
+    @apply inline-block text-xs font-semibold px-2 py-0.5 rounded-full;
+  }
+  .badge-blue  { @apply bg-blue-900/40 text-brand-blue border border-blue-800/50; }
+  .badge-green { @apply bg-green-900/40 text-brand-green border border-green-800/50; }
+  .badge-amber { @apply bg-amber-900/40 text-amber-400  border border-amber-800/50; }
+  .sidebar-link {
+    @apply flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-brand-muted
+           hover:bg-brand-surface2 hover:text-white transition-colors;
+  }
+  .sidebar-link.active { @apply bg-brand-surface2 text-white; }
+}

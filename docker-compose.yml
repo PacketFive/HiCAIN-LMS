@@ -1,0 +1,64 @@
+services:
+
+  # ── PostgreSQL ────────────────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB:       hicain_lms
+      POSTGRES_USER:     lms
+      POSTGRES_PASSWORD: lmspass
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lms -d hicain_lms"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Redis ─────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      retries: 3
+
+  # ── Backend ───────────────────────────────────────────────────────────────
+  backend:
+    build: ./backend
+    ports:
+      - "8001:8001"
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      LMS_DATABASE_URL:   postgresql+asyncpg://lms:lmspass@db:5432/hicain_lms
+      LMS_REDIS_URL:      redis://redis:6379/1
+      LMS_EMAIL_DEV_MODE: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - uploads:/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ── Frontend ──────────────────────────────────────────────────────────────
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  pg_data:
+  redis_data:
+  uploads:
