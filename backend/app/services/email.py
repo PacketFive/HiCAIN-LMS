@@ -1,4 +1,4 @@
-"""Email service for HiCAIN LMS."""
+"""Email service for PacketFive LMS."""
 
 from app.core.config import settings
 from app.utils.logger import get_logger
@@ -13,8 +13,8 @@ async def send_verification_email(email: str, code: str) -> None:
         return
     await _send_smtp(
         to=email,
-        subject="Verify your HiCAIN LMS email",
-        body=f"Your HiCAIN LMS verification code is: {code}\n\nThis code expires in 30 minutes.",
+        subject="Verify your PacketFive LMS email",
+        body=f"Your PacketFive LMS verification code is: {code}\n\nThis code expires in 30 minutes.",
     )
 
 
@@ -24,8 +24,8 @@ async def send_welcome_email(email: str, username: str) -> None:
         return
     await _send_smtp(
         to=email,
-        subject="Welcome to HiCAIN LMS!",
-        body=f"Hi {username},\n\nWelcome to HiCAIN LMS — your AI/HPC learning platform.\n\nVisit {settings.site_url}/learn to get started.",
+        subject="Welcome to PacketFive LMS!",
+        body=f"Hi {username},\n\nWelcome to PacketFive LMS - your AI/HPC learning platform.\n\nVisit {settings.site_url}/learn to get started.",
     )
 
 

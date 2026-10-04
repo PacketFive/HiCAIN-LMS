@@ -1,4 +1,4 @@
-"""HiCAIN LMS – FastAPI backend application."""
+"""PacketFive LMS - FastAPI backend application."""
 
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
@@ -31,16 +31,16 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     configure_logging(settings.log_level)
     import asyncio
     await asyncio.get_event_loop().run_in_executor(None, _run_migrations)
-    log.info("HiCAIN LMS backend started on %s:%d", settings.host, settings.port)
+    log.info("PacketFive LMS backend started on %s:%d", settings.host, settings.port)
     yield
     await engine.dispose()
-    log.info("HiCAIN LMS backend shut down.")
+    log.info("PacketFive LMS backend shut down.")
 
 
 app = FastAPI(
-    title="HiCAIN LMS API",
+    title="PacketFive LMS API",
     description=(
-        "HiCAIN LMS – open-source MOOC platform for AI/HPC education.\n\n"
+        "PacketFive LMS - open-source MOOC platform for AI/HPC education.\n\n"
         "Covers CUDA, ROCm, InfiniBand, RDMA/RoCE, OFED, Open MPI, and DOCA.\n\n"
         "All endpoints (except /auth/*) require a valid Bearer JWT."
     ),
@@ -69,7 +69,7 @@ app.include_router(admin_router, prefix=API_PREFIX)
 
 @app.get("/health")
 async def health() -> dict:
-    return {"status": "ok", "service": "hicain-lms-backend"}
+    return {"status": "ok", "service": "packetfive-lms-backend"}
 
 
 @app.get("/", include_in_schema=False)

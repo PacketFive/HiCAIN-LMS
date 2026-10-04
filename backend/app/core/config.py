@@ -1,4 +1,4 @@
-"""HiCAIN LMS backend configuration."""
+"""PacketFive LMS backend configuration."""
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 

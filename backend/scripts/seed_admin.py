@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Seed an admin user in the HiCAIN LMS database.
+Seed an admin user in the PacketFive LMS database.
 
 Usage:
     python scripts/seed_admin.py
@@ -60,7 +60,7 @@ async def seed(username: str, email: str, password: str) -> None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Seed a HiCAIN LMS admin user.")
+    p = argparse.ArgumentParser(description="Seed a PacketFive LMS admin user.")
     p.add_argument("--username", default="admin")
     p.add_argument("--email", default="admin@hicain.io")
     p.add_argument("--password", default=None)

@@ -22,7 +22,7 @@ export default function CertificatesPage() {
     <div className="max-w-4xl mx-auto px-4 py-10">
       <div className="mb-8">
         <h1 className="text-3xl font-extrabold mb-2">My Certificates</h1>
-        <p className="text-brand-muted">Certificates earned for completing HiCAIN LMS courses</p>
+        <p className="text-brand-muted">Certificates earned for completing PacketFive LMS courses</p>
       </div>
 
       {!certs?.length ? (

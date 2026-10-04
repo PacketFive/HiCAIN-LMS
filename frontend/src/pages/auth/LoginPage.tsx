@@ -33,7 +33,7 @@ export default function LoginPage() {
             <span className="text-brand-muted text-sm font-normal ml-1">LMS</span>
           </Link>
           <h1 className="text-2xl font-extrabold">Sign in</h1>
-          <p className="text-brand-muted text-sm mt-1">Welcome back to HiCAIN LMS</p>
+          <p className="text-brand-muted text-sm mt-1">Welcome back to PacketFive LMS</p>
         </div>
 
         {/* Google SSO */}

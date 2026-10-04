@@ -1,7 +1,10 @@
-# Running HiCAIN LMS
+# Running PacketFive LMS
 
-HiCAIN LMS is a full-stack MOOC platform — a **FastAPI + PostgreSQL + Redis**
+PacketFive LMS is a full-stack MOOC platform - a **FastAPI + PostgreSQL + Redis**
 backend and a **React 18 + TypeScript + Vite** frontend.
+
+The examples below assume a checkout at `/opt/repo/PacketFive-LMS`.
+Use your actual checkout path if it differs.
 
 ---
 
@@ -13,8 +16,8 @@ All HiCAIN services run on distinct ports with no conflicts:
 |---|---|---|
 | SuperCompat | 8000 | http://localhost:8000 |
 | HiCAIN Website | 8080 | http://localhost:8080 |
-| **HiCAIN LMS Backend** | **8001** | http://localhost:8001 |
-| **HiCAIN LMS Frontend** | **3000** | http://localhost:3000 |
+| **PacketFive LMS Backend** | **8001** | http://localhost:8001 |
+| **PacketFive LMS Frontend** | **3000** | http://localhost:3000 |
 
 ### Run all services together (single host)
 
@@ -27,7 +30,7 @@ A root `docker-compose.yml` at `/opt/repo/` starts every service together.
 Or run just the LMS stack:
 
 ```bash
-cd /opt/repo/hicain-lms
+cd /opt/repo/PacketFive-LMS
 docker compose up --build
 ```
 
@@ -73,7 +76,7 @@ docker compose up --build
 This is the easiest way to run the complete stack.
 
 ```bash
-cd /opt/repo/hicain-lms
+cd /opt/repo/PacketFive-LMS
 
 # Build and start: postgres + redis + backend + frontend
 docker compose up --build
@@ -122,7 +125,7 @@ Running backend and frontend separately gives faster hot-reload.
 #### 1. Install dependencies
 
 ```bash
-cd /opt/repo/hicain-lms/backend
+cd /opt/repo/PacketFive-LMS/backend
 pip install -e ".[dev]"
 ```
 
@@ -169,7 +172,7 @@ python scripts/seed_admin.py --username admin --email admin@hicain.io --password
 #### 1. Install dependencies
 
 ```bash
-cd /opt/repo/hicain-lms/frontend
+cd /opt/repo/PacketFive-LMS/frontend
 npm install
 ```
 
@@ -339,7 +342,7 @@ curl -X PATCH http://localhost:8001/api/v1/admin/courses/<course-id> \
 ## Frontend type-checking and linting
 
 ```bash
-cd /opt/repo/hicain-lms/frontend
+cd /opt/repo/PacketFive-LMS/frontend
 npm run type-check   # tsc --noEmit
 npm run lint         # ESLint
 npm run build        # full production build (catches errors)
@@ -348,7 +351,7 @@ npm run build        # full production build (catches errors)
 ## Backend linting
 
 ```bash
-cd /opt/repo/hicain-lms/backend
+cd /opt/repo/PacketFive-LMS/backend
 ruff check .
 ruff format --check .
 pyright app/

@@ -203,7 +203,7 @@ async def google_callback(
     - If a user with this ``google_id`` exists → logs them in.
     - If the email is already registered with a local account → links the Google ID.
     - Otherwise → creates a new account (email pre-verified, role=learner).
-    - Returns HiCAIN LMS JWT tokens.
+    - Returns PacketFive LMS JWT tokens.
     """
     if not settings.google_client_id:
         raise HTTPException(status_code=501, detail="Google SSO is not configured on this server")
@@ -298,7 +298,7 @@ async def google_callback(
     if not user.is_active:
         raise HTTPException(status_code=403, detail="Account is disabled")
 
-    # ── Issue HiCAIN LMS JWT tokens ───────────────────────────────────────────
+    # Issue PacketFive LMS JWT tokens.
     access  = create_access_token(user.id, user.role)
     refresh = create_refresh_token(user.id)
     return GoogleCallbackResponse(

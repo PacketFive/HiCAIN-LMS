@@ -1,13 +1,13 @@
-# HiCAIN LMS
+# PacketFive LMS
 
-> **HiCAIN LMS** — Open-source MOOC platform for AI/HPC education  
-> A sub-project of [HiCAIN](https://hicain.io) (High-performance Computing, AI and Networking)
+> **PacketFive LMS** - Open-source MOOC platform for AI/HPC education
+> A sub-project of [PacketFive](https://packetfive.com)
 
 ---
 
 ## Overview
 
-HiCAIN LMS is a full-stack, open-source learning management system designed for delivering courses on:
+PacketFive LMS is a full-stack, open-source learning management system designed for delivering courses on:
 
 - GPU computing (CUDA, ROCm)
 - High-speed networking (InfiniBand, RDMA/RoCE, OFED, Open MPI)
@@ -40,7 +40,7 @@ docker compose up --build
 ## Repository Layout
 
 ```
-hicain-lms/
+PacketFive-LMS/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py             # FastAPI app, CORS, lifespan

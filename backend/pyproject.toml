@@ -1,7 +1,7 @@
 [tool.poetry]
-name = "hicain-lms-backend"
+name = "packetfive-lms-backend"
 version = "0.1.0"
-description = "HiCAIN LMS – backend API server for the open-source AI/HPC MOOC platform"
+description = "PacketFive LMS - backend API server for the open-source AI/HPC MOOC platform"
 authors = ["HiCAIN.io <hello@hicain.io>"]
 license = "MIT"
 readme = "README.md"

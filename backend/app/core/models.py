@@ -1,5 +1,5 @@
 """
-SQLAlchemy ORM models for HiCAIN LMS.
+SQLAlchemy ORM models for PacketFive LMS.
 
 Tables:
   users           – registered learners and instructors

@@ -87,7 +87,7 @@ export default function Layout() {
           <div className="flex gap-4">
             <a href="https://hicain.io" className="hover:text-white">Main Site</a>
             <a href="https://hicain.io/supercompat" className="hover:text-white">SuperCompat</a>
-            <a href="https://github.com/hicain-io/hicain-lms" target="_blank" rel="noopener" className="hover:text-white">GitHub</a>
+            <a href="https://github.com/PacketFive/PacketFive-LMS" target="_blank" rel="noopener" className="hover:text-white">GitHub</a>
           </div>
         </div>
       </footer>

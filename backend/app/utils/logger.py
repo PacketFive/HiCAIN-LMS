@@ -1,4 +1,4 @@
-"""Logger utilities for HiCAIN LMS backend."""
+"""Logger utilities for PacketFive LMS backend."""
 
 import logging
 import sys

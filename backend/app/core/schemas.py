@@ -1,4 +1,4 @@
-"""Pydantic v2 request/response schemas for HiCAIN LMS."""
+"""Pydantic v2 request/response schemas for PacketFive LMS."""
 
 from __future__ import annotations
 

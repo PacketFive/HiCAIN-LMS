@@ -1,4 +1,4 @@
-"""Alembic env.py – async migrations for HiCAIN LMS."""
+"""Alembic env.py - async migrations for PacketFive LMS."""
 
 import asyncio
 from logging.config import fileConfig

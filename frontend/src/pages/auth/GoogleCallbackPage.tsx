@@ -45,7 +45,7 @@ export default function GoogleCallbackPage() {
         const me = await authApi.me()
         setUser(me.data)
         if (res.data.is_new_user) {
-          toast.success('Account created with Google — welcome to HiCAIN LMS!')
+          toast.success('Account created with Google - welcome to PacketFive LMS!')
         } else {
           toast.success('Signed in with Google!')
         }
